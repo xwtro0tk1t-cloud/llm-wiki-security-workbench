@@ -1,6 +1,6 @@
-# llm-wiki-master
+# LLM Wiki Security Workbench
 
-`llm-wiki-master` is a general-purpose skill for building and maintaining persistent LLM-maintained knowledge bases.
+This edition combines the [general-purpose LLM Wiki](https://github.com/xwtro0tk1t-cloud/llm-wiki-master) with an offline dashboard for security planning, evidence and progress. It includes a reusable starter and a workflow for creating your own template.
 
 It follows the LLM Wiki pattern: raw sources stay immutable, the AI maintains a structured Markdown wiki, and a schema defines how future agents ingest, query, update, lint, and cite knowledge.
 
@@ -33,21 +33,33 @@ Start with the [work review guide](references/work-review.md), the [profile temp
 
 ## Install
 
-Install with an explicit `llm-wiki-master` target directory:
+Use `llm-wiki-security-workbench` as the installation directory for this edition.
 
 ```bash
 # Codex
-bash install.sh --platform codex --target-dir ~/.codex/skills/llm-wiki-master
+bash install.sh --platform codex --target-dir ~/.codex/skills/llm-wiki-security-workbench
 
 # Claude Code
-bash install.sh --platform claude --target-dir ~/.claude/skills/llm-wiki-master
+bash install.sh --platform claude --target-dir ~/.claude/skills/llm-wiki-security-workbench
 ```
 
-Optional extractors for web pages, X/Twitter, WeChat, YouTube, and Zhihu can be installed separately:
+## 安全看板与模板
 
+安全看板可按管理、技术、运营和保障查看能力建设、工作项、风险覆盖和证据，也可沿用自己已有的看板。默认目录只提供规划起点，各项现状由本地资料和证据补齐。
+
+- **首次使用**可以用内置模板生成离线看板。模板内置四个体系、25 个领域和可调整的风险目录。
+- **制作模板**先导出干净起步目录，再根据组织规划调整领域、工作、风险和界面。在新目录试建以验证。
+- **更新看板**把资料登记、事实提炼和状态变更分开，保留稳定 ID 和变更回执。已有看板使用它原有的数据和构建器。
+- **更新 Skill**用此仓库的 `install.sh --upgrade`，Claude Code 也可运行 `/llm-wiki-security-upgrade`。
+
+命令、示例和数据边界见 [安全看板指南](references/security-dashboard.md)。安全看板维护命令需要 macOS 或 Linux 上的 Python 3.9 及以上版本。
+
+## Optional extractors and desktop app
+
+Optional extractors for web pages, X/Twitter, WeChat, YouTube, and Zhihu can be installed separately:
 ```bash
-bash install.sh --platform codex --target-dir ~/.codex/skills/llm-wiki-master --with-optional-adapters
-bash install.sh --platform claude --target-dir ~/.claude/skills/llm-wiki-master --with-optional-adapters
+bash install.sh --platform codex --target-dir ~/.codex/skills/llm-wiki-security-workbench --with-optional-adapters
+bash install.sh --platform claude --target-dir ~/.claude/skills/llm-wiki-security-workbench --with-optional-adapters
 ```
 
 The optional LLM Wiki desktop app is not installed silently with the skill. Install it only when you want the local visual UI or API.
@@ -55,13 +67,13 @@ The optional LLM Wiki desktop app is not installed silently with the skill. Inst
 Codex:
 
 ```bash
-bash ~/.codex/skills/llm-wiki-master/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
+bash ~/.codex/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
 ```
 
 Claude Code:
 
 ```bash
-bash ~/.claude/skills/llm-wiki-master/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
+bash ~/.claude/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
 ```
 
 Check the local app API after launch.
@@ -69,13 +81,13 @@ Check the local app API after launch.
 Codex:
 
 ```bash
-bash ~/.codex/skills/llm-wiki-master/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
+bash ~/.codex/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
 ```
 
 Claude Code:
 
 ```bash
-bash ~/.claude/skills/llm-wiki-master/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
+bash ~/.claude/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
 ```
 
 ## Trigger Examples
@@ -202,7 +214,7 @@ After state refresh:
 Before exporting a wiki to an app, graph viewer, or another AI, run:
 
 ```bash
-bash ~/.codex/skills/llm-wiki-master/scripts/export-quality-gate.sh "<export-root>" "<wiki-root>/state/export-quality-gate.json"
+bash ~/.codex/skills/llm-wiki-security-workbench/scripts/export-quality-gate.sh "<export-root>" "<wiki-root>/state/export-quality-gate.json"
 ```
 
 The gate checks for:
@@ -220,10 +232,10 @@ Passing the gate does not prove the wiki is perfect. It prevents the most damagi
 Graphify is optional. Use it when a graph already exists:
 
 ```bash
-bash ~/.codex/skills/llm-wiki-master/scripts/graphify-helper.sh status
-bash ~/.codex/skills/llm-wiki-master/scripts/graphify-helper.sh query "How does deposit flow through this system?"
-bash ~/.codex/skills/llm-wiki-master/scripts/graphify-helper.sh explain "Risk Center"
-bash ~/.codex/skills/llm-wiki-master/scripts/graphify-helper.sh path "Bridge" "Indexer"
+bash ~/.codex/skills/llm-wiki-security-workbench/scripts/graphify-helper.sh status
+bash ~/.codex/skills/llm-wiki-security-workbench/scripts/graphify-helper.sh query "How does deposit flow through this system?"
+bash ~/.codex/skills/llm-wiki-security-workbench/scripts/graphify-helper.sh explain "Risk Center"
+bash ~/.codex/skills/llm-wiki-security-workbench/scripts/graphify-helper.sh path "Bridge" "Indexer"
 ```
 
 Rules:
@@ -254,13 +266,13 @@ Install or stage the latest release.
 Codex:
 
 ```bash
-bash ~/.codex/skills/llm-wiki-master/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
+bash ~/.codex/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
 ```
 
 Claude Code:
 
 ```bash
-bash ~/.claude/skills/llm-wiki-master/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
+bash ~/.claude/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh
 ```
 
 Download without installing.
@@ -268,13 +280,13 @@ Download without installing.
 Codex:
 
 ```bash
-bash ~/.codex/skills/llm-wiki-master/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh --download-only
+bash ~/.codex/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh --download-only
 ```
 
 Claude Code:
 
 ```bash
-bash ~/.claude/skills/llm-wiki-master/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh --download-only
+bash ~/.claude/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/install_llm_wiki_app.sh --download-only
 ```
 
 Supported release families:
@@ -294,13 +306,13 @@ After launching the app:
 3. Run:
 
 ```bash
-bash ~/.codex/skills/llm-wiki-master/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
+bash ~/.codex/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
 ```
 
 Claude Code:
 
 ```bash
-bash ~/.claude/skills/llm-wiki-master/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
+bash ~/.claude/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/llm_wiki_app_status.sh
 ```
 
 ## Common Pitfalls

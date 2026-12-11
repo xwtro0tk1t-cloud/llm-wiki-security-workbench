@@ -1,6 +1,6 @@
 ---
-name: llm-wiki-master
-version: 3.7.0-enhanced
+name: llm-wiki-security-workbench
+version: 3.7.0-security.1
 author: sdyckjq-lab + Codex enhancements
 license: MIT
 description: |
@@ -44,6 +44,10 @@ llm-wiki 帮你构建一个**持续增长的个人知识库**。它不是传统�
 用户要求初始化工作知识库、按 AI 项目总结本周或本月工作、固化会话证据或刷新 Dashboard 时，读 [工作复盘与 Dashboard](references/work-review.md)。首次由用户选择根目录、资料范围和看板模板；有既有看板直接适配。不同角色复用采集、留证和更新逻辑。
 
 要把 AI 会话生成的文件、worktree 中的交付物、用户指示与决策保全为可回读记录时，再读 [会话与工作树归档](references/work-capture.md)。使用已绑定项目和来源范围；历史任务授权只作为原任务证据。
+
+## 安全看板场景
+
+用户要求按安全规划建看板、制作模板、更新进展与覆盖或沿用已有看板时，读 [安全看板指南](references/security-dashboard.md) 和 [安全看板维护 Skill](deps/security-workbench-wiki/SKILL.md)。周报与安全覆盖按各自证据更新。用户要求升级此版 Skill 时，走指南中的安全工作台版更新入口。
 
 ## 快速开始
 

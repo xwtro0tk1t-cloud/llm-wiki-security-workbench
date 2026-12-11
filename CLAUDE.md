@@ -22,7 +22,7 @@ bash install.sh --platform claude
 bash install.sh --platform claude --with-optional-adapters
 ```
 
-安装完成后，还会一并带上 `/llm-wiki-upgrade`。以后要更新核心主线，可以直接让 Claude 执行这个命令。
+安装完成后，还会一并带上 `/llm-wiki-security-upgrade`。以后要更新核心主线，可以直接让 Claude 执行这个命令。
 
 ## 分支管理规则
 

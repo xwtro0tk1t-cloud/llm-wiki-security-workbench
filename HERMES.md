@@ -16,7 +16,7 @@
 bash install.sh --platform hermes
 ```
 
-默认安装到 `~/.hermes/skills/llm-wiki`。
+默认安装到 `~/.hermes/skills/llm-wiki-security-workbench`。
 
 默认只准备知识库核心主线。如果这次要自动提取网页 / X / 微信公众号 / YouTube / 知乎，再执行：
 

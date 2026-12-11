@@ -2,7 +2,7 @@
 # llm-wiki unified installer
 set -euo pipefail
 
-SKILL_NAME="llm-wiki"
+SKILL_NAME="llm-wiki-security-workbench"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SOURCE_REGISTRY_SCRIPT="$SCRIPT_DIR/scripts/source-registry.sh"
 ADAPTER_STATE_SCRIPT="$SCRIPT_DIR/scripts/adapter-state.sh"
@@ -42,7 +42,7 @@ DEP_SKILLS=()
 list_companion_skill_sources() {
   case "$1" in
     claude)
-      printf '%s\n' "platforms/claude/companions/llm-wiki-upgrade"
+      printf '%s\n' "platforms/claude/companions/llm-wiki-security-upgrade"
       ;;
   esac
 }
@@ -493,7 +493,7 @@ print_claude_upgrade_hint() {
   fi
 
   echo ""
-  echo "提示：Claude Code 安装完成后，还可以直接用 /llm-wiki-upgrade 更新核心主线。"
+  echo "提示：Claude Code 安装完成后，还可以直接用 /llm-wiki-security-upgrade 更新安全工作台版。"
 }
 
 while [ $# -gt 0 ]; do

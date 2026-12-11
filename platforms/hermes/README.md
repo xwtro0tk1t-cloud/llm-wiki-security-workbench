@@ -16,7 +16,7 @@ bash install.sh --platform hermes
 bash install.sh --platform hermes --with-optional-adapters
 ```
 
-默认安装位置：`~/.hermes/skills/llm-wiki`
+默认安装位置：`~/.hermes/skills/llm-wiki-security-workbench`
 
 如果你的 Hermes 配了其他 skill 目录，改用：
 

@@ -16,7 +16,7 @@ bash install.sh --platform openclaw
 bash install.sh --platform openclaw --with-optional-adapters
 ```
 
-默认安装位置：`~/.openclaw/skills/llm-wiki`
+默认安装位置：`~/.openclaw/skills/llm-wiki-security-workbench`
 
 如果你的 OpenClaw 不是这个目录，改用：
 

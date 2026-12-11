@@ -43,6 +43,25 @@ bash install.sh --platform codex --target-dir ~/.codex/skills/llm-wiki-security-
 bash install.sh --platform claude --target-dir ~/.claude/skills/llm-wiki-security-workbench
 ```
 
+## 第一次使用
+
+安装后，在 Codex 或 Claude Code 中打开你选的工作目录，给出希望 AI 阅读的文件或资料目录。发这一句话就可以开始。
+
+> 使用 `$llm-wiki-security-workbench`。请读取我选的资料，帮我在当前工作目录搭建个人 Wiki 和安全工作看板。
+
+1. **先读资料。** AI 从安全规划、现状调研、制度、方案、周报和验收材料中整理职责、业务范围、已有成果、缺口和证据。只读取你指定的资料。
+2. **再问偏好。** AI 结合资料给出建议，只询问尚未明确的选择，例如谁看首页、首页优先看什么、哪些领域需要展开、是否有已有看板需要沿用。
+3. **看模板预览。** AI 展示拟定的安全工作框架、首页布局和一个来自资料的领域示例。框架按领域展开建设、管理、控制和监控。你确认后，AI 才写入正式工作目录。
+4. **生成并回读。** AI 创建个人 Wiki 和安全看板，纳入首批资料与可核实的进度。最后给你 Wiki 入口、HTML 看板入口，以及一条从看板追到原件的示例。
+
+默认入口是 `llm-wiki/index.md` 和 `security-dashboard/index.html`。已有 Wiki 或看板时沿用原入口。个人 Wiki 保存资料、决策、工作台账与周报；看板展示各领域的进展、缺口、风险与证据。[安全看板指南](references/security-dashboard.md)
+
+## 后续更新与会话周报
+
+新增资料时，可以说「用这个目录里的新方案和验收材料更新我的 Wiki 和安全看板，列出进展、缺口和对应证据」。AI 会优先查找已有条目，增量更新原件索引、工作进度和对应领域。覆盖变化需有对应范围的证据。
+
+每周可以直接说「总结这周 `<项目名>` 的 AI 会话，包括属于这个项目的侧边会话。把周报和证据保存到 Wiki，并把有证据支持的新进展更新到安全看板」。AI 会按用户时区和已绑定项目回读本周相关消息，合并重复进展，标明可访问范围。周报和证据按周留存，历期入口为 `llm-wiki/wiki/work-reviews/weekly-index.md`。工具无法读取的会话会列为缺口，也可以手动提供会话链接、ID 或导出件。[工作复盘指南](references/work-review.md) · [会话与工作树归档](references/work-capture.md)
+
 ## 安全看板与模板
 
 安全看板可按管理、技术、运营和保障查看能力建设、工作项、风险覆盖和证据，也可沿用自己已有的看板。默认目录只提供规划起点，各项现状由本地资料和证据补齐。
@@ -93,11 +112,11 @@ bash ~/.claude/skills/llm-wiki-security-workbench/deps/llm-wiki-app/scripts/llm_
 ## Trigger Examples
 
 ```text
-Use llm-wiki-master to initialize this knowledge base.
-Use llm-wiki-master to ingest these project docs.
-Use llm-wiki-master to refresh the local/Lark source diffs.
-Use llm-wiki-master to check whether this wiki has empty source pages or broken links.
-Use llm-wiki-master to answer this architecture question and save reusable findings back into the wiki.
+Use llm-wiki-security-workbench to initialize this knowledge base.
+Use llm-wiki-security-workbench to ingest these project docs.
+Use llm-wiki-security-workbench to refresh the local/Lark source diffs.
+Use llm-wiki-security-workbench to check whether this wiki has empty source pages or broken links.
+Use llm-wiki-security-workbench to answer this architecture question and save reusable findings back into the wiki.
 ```
 
 ## Core Model
